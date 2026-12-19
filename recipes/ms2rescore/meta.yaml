@@ -11,7 +11,7 @@ source:
   sha256: {{ sha256 }}
 
 build:
-  number: 0
+  number: 1
   noarch: python
   run_exports:
     - {{ pin_subpackage(name, max_pin="x.x") }}
@@ -53,10 +53,12 @@ requirements:
 test:
   imports:
     - ms2rescore
+    - psm_utils.io.idxml
   commands:
     - ms2rescore --help
     - ms2rescore-report --help
     - tims2rescore --help
+    - python -c "from psm_utils.io.idxml import IdXMLReader, IdXMLWriter; import pyopenms; print(pyopenms.__version__)"
 
 about:
   home: "https://github.com/compomics/ms2rescore"
